@@ -22,7 +22,7 @@ namespace STS2_WineFox_Addons.Potions.Food
         protected override async Task OnUseInCombat(PlayerChoiceContext choiceContext, Creature? target)
         {
             var targetCreature = GetCombatTarget(target);
-            await PowerCmd.Apply<RegenPower>(choiceContext, targetCreature, 3, Owner.Creature, cardSource: null);
+            await PowerCmd.Apply<RegenPower>(choiceContext, targetCreature, 4, Owner.Creature, cardSource: null);
         }
         
         protected override Task OnUseOutOfCombat(PlayerChoiceContext choiceContext) => Task.CompletedTask;
