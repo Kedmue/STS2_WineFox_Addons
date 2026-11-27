@@ -60,6 +60,7 @@ namespace STS2_WineFox_Addons.Hextech
         public static bool Prefix(
             ProductionDocumentPower __instance,
             Player player,
+            IReadOnlyCollection<CardModel> retainedCards,
             ref Task __result)
         {
             var rune = player.Relics
@@ -68,7 +69,7 @@ namespace STS2_WineFox_Addons.Hextech
             if (rune == null)
                 return true;
 
-            __result = rune.ResolveTurnEnd(__instance, player);
+            __result = rune.ResolveTurnEnd(__instance, player, retainedCards);
             return false;
         }
     }

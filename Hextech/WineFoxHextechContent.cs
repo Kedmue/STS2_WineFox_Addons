@@ -43,6 +43,11 @@ namespace STS2_WineFox_Addons.Hextech
             typeof(WineFoxDazedRecallRune),
             typeof(WineFoxChangeEquipmentRune),
             typeof(WineFoxProcessConversionRune),
+            typeof(WineFoxFoxBiteRune),
+            typeof(WineFoxHellGiftRune),
+            typeof(WineFoxBattlefieldSalvageRune),
+            typeof(WineFoxBucketRune),
+            typeof(WineFoxPlatingWardRune),
         ];
 
         public static bool IsWineFoxRune(RelicModel? relic)
@@ -55,11 +60,11 @@ namespace STS2_WineFox_Addons.Hextech
             if (runeType == typeof(WineFoxMyriadDepotRune) ||
                 runeType == typeof(WineFoxWirelessTerminalRune) ||
                 runeType == typeof(WineFoxTravelingTroveRune) ||
-                runeType == typeof(WineFoxBackpackCollectorRune) ||
                 runeType == typeof(WineFoxRichVeinRune) ||
                 runeType == typeof(WineFoxFeastPreparationRune) ||
                 runeType == typeof(WineFoxSpiritFoxFormRune) ||
-                runeType == typeof(WineFoxMaterialCarryoverRune))
+                runeType == typeof(WineFoxMaterialCarryoverRune) ||
+                runeType == typeof(WineFoxLaunchPlatformRune))
                 return "Prismatic";
             if (runeType == typeof(WineFoxMaterialBlastRune) ||
                 runeType == typeof(WineFoxNetheriteChestplateRune) ||
@@ -70,10 +75,12 @@ namespace STS2_WineFox_Addons.Hextech
                 runeType == typeof(WineFoxRecyclingRune) ||
                 runeType == typeof(WineFoxAlterPathRune) ||
                 runeType == typeof(WineFoxUniversalStressRune) ||
-                runeType == typeof(WineFoxLaunchPlatformRune) ||
                 runeType == typeof(WineFoxProductionDocumentRune) ||
                 runeType == typeof(WineFoxArmToTeethRune) ||
-                runeType == typeof(WineFoxProcessConversionRune))
+                runeType == typeof(WineFoxProcessConversionRune) ||
+                runeType == typeof(WineFoxBackpackCollectorRune) ||
+                runeType == typeof(WineFoxHellGiftRune) ||
+                runeType == typeof(WineFoxBattlefieldSalvageRune))
                 return "Gold";
 
             return "Silver";
@@ -142,6 +149,16 @@ namespace STS2_WineFox_Addons.Hextech
             if (runeType == typeof(WineFoxDazedRecallRune) ||
                 runeType == typeof(WineFoxChangeEquipmentRune))
                 return "DRAW";
+            if (runeType == typeof(WineFoxFoxBiteRune))
+                return "OUTPUT";
+            if (runeType == typeof(WineFoxBucketRune))
+                return "SURVIVAL";
+            if (runeType == typeof(WineFoxHellGiftRune))
+                return "RANDOM";
+            if (runeType == typeof(WineFoxBattlefieldSalvageRune))
+                return "MATERIAL";
+            if (runeType == typeof(WineFoxPlatingWardRune))
+                return "SURVIVAL";
 
             return "COMPREHENSIVE";
         }

@@ -1,14 +1,18 @@
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
-using STS2_WineFox_Addons.Utils;
+using MegaCrit.Sts2.Core.Models;
+using STS2_WineFox.Character;
+using STS2_WineFox.Potions;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// 战斗开始时，使用酒狐食物池中的随机食物填满所有空药水栏位。
+    /// 每个玩家回合开始时，从已解锁的烹饪食物中随机获得 1 个。
     /// </summary>
     public sealed class WineFoxFeastPreparationRune : ModRelicTemplate
     {
@@ -26,23 +30,34 @@ namespace STS2_WineFox_Addons.Hextech
                 new LocString("gameplay_ui", "WINE_FOX_RUNE_FOOD.description")),
         ];
 
-        public override async Task BeforeCombatStart()
+        public override async Task AfterPlayerTurnStart(
+            PlayerChoiceContext choiceContext,
+            Player player)
         {
-            if (Owner.Creature.IsDead)
+            if (player != Owner ||
+                Owner.Creature.IsDead ||
+                !Owner.HasOpenPotionSlots)
+            {
+                return;
+            }
+
+            var cookedFoods = ModelDb
+                .PotionPool<WineFoxFoodPotionPool>()
+                .GetUnlockedPotions(Owner.UnlockState)
+                .OfType<ICampfireTransformPotion>()
+                .Select(potion => potion.CampfireTransformResult)
+                .Distinct()
+                .ToList();
+            if (cookedFoods.Count == 0)
+                return;
+
+            var potionModel = Owner.RunState.Rng.CombatPotionGeneration
+                .NextItem(cookedFoods);
+            if (potionModel == null)
                 return;
 
             Flash();
-            while (Owner.HasOpenPotionSlots)
-            {
-                var potionModel = WineFoxFoodPotionCompat.CreateRandomFoodPotionForReward(
-                    Owner,
-                    Owner.RunState.Rng.CombatPotionGeneration);
-                if (potionModel == null)
-                    break;
-
-                if (!(await PotionCmd.TryToProcure(potionModel.ToMutable(), Owner)).success)
-                    break;
-            }
+            await PotionCmd.TryToProcure(potionModel.ToMutable(), Owner);
         }
     }
 }

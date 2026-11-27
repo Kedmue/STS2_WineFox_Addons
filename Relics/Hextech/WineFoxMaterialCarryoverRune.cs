@@ -2,7 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2_WineFox.Cards;
@@ -27,29 +27,18 @@ namespace STS2_WineFox_Addons.Hextech
             "res://STS2_WineFox_Addons/relics/hextech_material_carryover_rune.png",
             "res://STS2_WineFox_Addons/relics/hextech_material_carryover_rune.png");
 
-        protected override IEnumerable<IHoverTip> AdditionalHoverTips
-        {
-            get
-            {
-                var retained = new LocString(
-                    "relics",
-                    "WINE_FOX_MATERIAL_CARRYOVER_RUNE.retained");
-                retained.Add("Wood", RetainedWood);
-                retained.Add("Stone", RetainedStone);
-                retained.Add("Iron", RetainedIron);
-                retained.Add("Diamond", RetainedDiamond);
+        protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [
+            new RetainedMaterialVar("Wood", rune => rune.RetainedWood),
+            new RetainedMaterialVar("Stone", rune => rune.RetainedStone),
+            new RetainedMaterialVar("Iron", rune => rune.RetainedIron),
+            new RetainedMaterialVar("Diamond", rune => rune.RetainedDiamond),
+        ];
 
-                return
-                [
-                    new HoverTip(
-                        new LocString(
-                            "relics",
-                            "WINE_FOX_MATERIAL_CARRYOVER_RUNE.retainedTitle"),
-                        retained),
-                    HoverTipFactory.FromKeyword(WineFoxKeywords.MaterialKeyword),
-                ];
-            }
-        }
+        protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        [
+            HoverTipFactory.FromKeyword(WineFoxKeywords.MaterialKeyword),
+        ];
 
         [SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
         public int RetainedWood
@@ -159,6 +148,19 @@ namespace STS2_WineFox_Addons.Hextech
                 .OfType<TPower>()
                 .Select(power => Math.Max(0, (int)Math.Floor((decimal)power.Amount)))
                 .FirstOrDefault();
+        }
+
+        private sealed class RetainedMaterialVar(
+            string name,
+            Func<WineFoxMaterialCarryoverRune, int> getValue)
+            : DynamicVar(name, 0m)
+        {
+            protected override decimal GetBaseValueForIConvertible()
+            {
+                return _owner is WineFoxMaterialCarryoverRune rune
+                    ? getValue(rune)
+                    : 0m;
+            }
         }
     }
 }

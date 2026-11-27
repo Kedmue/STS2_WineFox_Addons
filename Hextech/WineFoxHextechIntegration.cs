@@ -45,6 +45,8 @@ namespace STS2_WineFox_Addons.Hextech
                 WineFoxProductionDocumentRunePatch.Install(logger);
                 WineFoxArmToTeethRunePatch.Install(logger);
                 WineFoxChangeEquipmentRunePatch.Install(logger);
+                WineFoxFoxBiteRunePatch.Install(logger);
+                WineFoxBucketRunePatch.Install(logger);
                 WineFoxRuneSelectionFooterPatch.Install(logger);
                 WineFoxLegacyInnateMarkerPatch.Install(logger);
 

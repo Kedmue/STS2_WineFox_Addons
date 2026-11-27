@@ -39,6 +39,9 @@ namespace STS2_WineFox_Addons.Hextech
                 [typeof(WineFoxProductionDocumentRune)] = typeof(ProductionDocument),
                 [typeof(WineFoxArmToTeethRune)] = typeof(ArmToTeeth),
                 [typeof(WineFoxChangeEquipmentRune)] = typeof(ChangeEquipment),
+                [typeof(WineFoxFoxBiteRune)] = typeof(FoxBite),
+                [typeof(WineFoxHellGiftRune)] = typeof(HellGift),
+                [typeof(WineFoxBucketRune)] = typeof(Bucket),
             };
 
         public static bool IsUpgradeRune(Type runeType)

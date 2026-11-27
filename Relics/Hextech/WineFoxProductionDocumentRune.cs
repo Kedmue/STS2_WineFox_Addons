@@ -12,8 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// “生产记录”改为在回合结束时统计三个战斗牌堆中所有带保留的牌，
-    /// 并按“生产记录”的格挡数值结算。
+    /// “生产记录”改为在回合结束时，每保留一张牌便额外获得 1 点格挡。
     /// </summary>
     public sealed class WineFoxProductionDocumentRune : ModRelicTemplate
     {
@@ -39,26 +38,20 @@ namespace STS2_WineFox_Addons.Hextech
 
         internal async Task ResolveTurnEnd(
             ProductionDocumentPower power,
-            Player player)
+            Player player,
+            IReadOnlyCollection<CardModel> retainedCards)
         {
             if (player.Creature != power.Owner || power.Owner.IsDead)
                 return;
 
-            var count = new[]
-                {
-                    PileType.Draw.GetPile(player),
-                    PileType.Hand.GetPile(player),
-                    PileType.Discard.GetPile(player),
-                }
-                .SelectMany(pile => pile.Cards)
-                .Count(card => card.Keywords.Contains(CardKeyword.Retain));
+            var count = retainedCards.Count(card => card.Owner == player);
             if (count == 0)
                 return;
 
             Flash();
             await CreatureCmd.GainBlock(
                 power.Owner,
-                power.Amount * count,
+                (power.Amount + 1m) * count,
                 ValueProp.Unpowered,
                 null);
         }
