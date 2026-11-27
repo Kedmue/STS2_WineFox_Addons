@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// “生产记录”改为在回合结束时，每保留一张牌便额外获得 1 点格挡。
+    /// “生产记录”改为在回合结束时，每保留一张牌便额外回复 1 点生命。
     /// </summary>
     public sealed class WineFoxProductionDocumentRune : ModRelicTemplate
     {
@@ -51,9 +51,10 @@ namespace STS2_WineFox_Addons.Hextech
             Flash();
             await CreatureCmd.GainBlock(
                 power.Owner,
-                (power.Amount + 1m) * count,
+                power.Amount * count,
                 ValueProp.Unpowered,
                 null);
+            await CreatureCmd.Heal(power.Owner, count);
         }
     }
 }

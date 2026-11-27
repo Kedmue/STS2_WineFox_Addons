@@ -12,13 +12,11 @@ namespace STS2_WineFox_Addons.Hextech
     {
         public static readonly IReadOnlyList<Type> RuneTypes =
         [
-            typeof(WineFoxReheatedAromaRune),
             typeof(WineFoxBasicCraftInnateRune),
             typeof(WineFoxIntermittentChantingRune),
             typeof(WineFoxMechanicalSawRune),
             typeof(WineFoxStoneArmorRune),
             typeof(WineFoxMaterialSparkRune),
-            typeof(WineFoxSawdustWardRune),
             typeof(WineFoxMaterialBlastRune),
             typeof(WineFoxNetheriteChestplateRune),
             typeof(WineFoxMaterialRefundRune),
@@ -29,7 +27,6 @@ namespace STS2_WineFox_Addons.Hextech
             typeof(WineFoxTravelingTroveRune),
             typeof(WineFoxBackpackCollectorRune),
             typeof(WineFoxRichVeinRune),
-            typeof(WineFoxLogisticsRune),
             typeof(WineFoxRecyclingRune),
             typeof(WineFoxUpgradeGearRune),
             typeof(WineFoxAlterPathRune),
@@ -40,7 +37,6 @@ namespace STS2_WineFox_Addons.Hextech
             typeof(WineFoxProductionDocumentRune),
             typeof(WineFoxArmToTeethRune),
             typeof(WineFoxMaterialCarryoverRune),
-            typeof(WineFoxDazedRecallRune),
             typeof(WineFoxChangeEquipmentRune),
             typeof(WineFoxProcessConversionRune),
             typeof(WineFoxFoxBiteRune),
@@ -70,8 +66,6 @@ namespace STS2_WineFox_Addons.Hextech
                 runeType == typeof(WineFoxNetheriteChestplateRune) ||
                 runeType == typeof(WineFoxMaterialRefundRune) ||
                 runeType == typeof(WineFoxSteamPreludeRune) ||
-                runeType == typeof(WineFoxAssemblyLineRune) ||
-                runeType == typeof(WineFoxLogisticsRune) ||
                 runeType == typeof(WineFoxRecyclingRune) ||
                 runeType == typeof(WineFoxAlterPathRune) ||
                 runeType == typeof(WineFoxUniversalStressRune) ||
@@ -100,7 +94,6 @@ namespace STS2_WineFox_Addons.Hextech
         public static string GetTagKey(Type runeType)
         {
             if (runeType == typeof(WineFoxBasicCraftInnateRune) ||
-                runeType == typeof(WineFoxSawdustWardRune) ||
                 runeType == typeof(WineFoxWirelessTerminalRune))
                 return "CRAFT";
             if (runeType == typeof(WineFoxMaterialRefundRune) ||
@@ -112,8 +105,6 @@ namespace STS2_WineFox_Addons.Hextech
                 runeType == typeof(WineFoxUniversalStressRune) ||
                 runeType == typeof(WineFoxLaunchPlatformRune))
                 return "STRESS";
-            if (runeType == typeof(WineFoxReheatedAromaRune))
-                return "COMPREHENSIVE";
             if (runeType == typeof(WineFoxIntermittentChantingRune))
                 return "OUTPUT";
             if (runeType == typeof(WineFoxStoneArmorRune))
@@ -128,8 +119,6 @@ namespace STS2_WineFox_Addons.Hextech
                 return "RANDOM";
             if (runeType == typeof(WineFoxBackpackCollectorRune))
                 return "COMPREHENSIVE";
-            if (runeType == typeof(WineFoxLogisticsRune))
-                return "MULTIPLAYER";
             if (runeType == typeof(WineFoxUpgradeGearRune))
                 return "COMPREHENSIVE";
             if (runeType == typeof(WineFoxMaterialSparkRune) ||
@@ -146,8 +135,7 @@ namespace STS2_WineFox_Addons.Hextech
             if (runeType == typeof(WineFoxMaterialCarryoverRune) ||
                 runeType == typeof(WineFoxProcessConversionRune))
                 return "MATERIAL";
-            if (runeType == typeof(WineFoxDazedRecallRune) ||
-                runeType == typeof(WineFoxChangeEquipmentRune))
+            if (runeType == typeof(WineFoxChangeEquipmentRune))
                 return "DRAW";
             if (runeType == typeof(WineFoxFoxBiteRune))
                 return "OUTPUT";

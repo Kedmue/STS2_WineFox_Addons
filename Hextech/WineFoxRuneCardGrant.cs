@@ -30,7 +30,6 @@ namespace STS2_WineFox_Addons.Hextech
                 [typeof(WineFoxMechanicalSawRune)] = typeof(MechanicalSaw),
                 [typeof(WineFoxNetheriteChestplateRune)] = typeof(NetheriteChestPlate),
                 [typeof(WineFoxWirelessTerminalRune)] = typeof(WirelessTerminal),
-                [typeof(WineFoxLogisticsRune)] = typeof(Logistics),
                 [typeof(WineFoxRecyclingRune)] = typeof(Recycling),
                 [typeof(WineFoxUpgradeGearRune)] = typeof(UpgradeGear),
                 [typeof(WineFoxAlterPathRune)] = typeof(AlterPath),

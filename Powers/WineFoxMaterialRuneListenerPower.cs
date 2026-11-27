@@ -57,7 +57,7 @@ namespace STS2_WineFox_Addons.Powers
                     .OfType<Hextech.WineFoxMaterialRefundRune>()
                     .FirstOrDefault();
                 if (refundRune == null ||
-                    !player.RunState.Rng.Niche.NextBool())
+                    player.RunState.Rng.Niche.NextInt(0, 3) != 0)
                 {
                     return;
                 }
