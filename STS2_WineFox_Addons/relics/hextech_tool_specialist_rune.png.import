@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlwkdoujvakl3"
-path="res://.godot/imported/hextech_big_strength_rune.png-d16c419ac2a9253944c70aa861485d9b.ctex"
+uid="uid://dmgnv228ujkmo"
+path="res://.godot/imported/hextech_tool_specialist_rune.png-63a0df044f8f8ee7487bc971a05a88c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_WineFox_Addons/relics/hextech_big_strength_rune.png"
-dest_files=["res://.godot/imported/hextech_big_strength_rune.png-d16c419ac2a9253944c70aa861485d9b.ctex"]
+source_file="res://STS2_WineFox_Addons/relics/hextech_tool_specialist_rune.png"
+dest_files=["res://.godot/imported/hextech_tool_specialist_rune.png-63a0df044f8f8ee7487bc971a05a88c0.ctex"]
 
 [params]
 

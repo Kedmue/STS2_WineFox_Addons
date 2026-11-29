@@ -41,11 +41,12 @@ namespace STS2_WineFox_Addons.Hextech
                 WineFoxLaunchPlatformRunePatch.Install(logger);
                 WineFoxProductionDocumentRunePatch.Install(logger);
                 WineFoxArmToTeethRunePatch.Install(logger);
-                WineFoxChangeEquipmentRunePatch.Install(logger);
                 WineFoxFoxBiteRunePatch.Install(logger);
                 WineFoxBucketRunePatch.Install(logger);
+                WineFoxToolSpecialistRunePatch.Install(logger);
+                WineFoxPaybackTimeRunePatch.Install(logger);
+                WineFoxEquivalentExchangeRunePatch.Install(logger);
                 WineFoxRuneSelectionFooterPatch.Install(logger);
-                WineFoxLegacyInnateMarkerPatch.Install(logger);
 
                 foreach (var runeType in WineFoxHextechContent.RuneTypes)
                 {

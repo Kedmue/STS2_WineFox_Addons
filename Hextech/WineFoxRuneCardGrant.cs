@@ -25,11 +25,8 @@ namespace STS2_WineFox_Addons.Hextech
         private static readonly IReadOnlyDictionary<Type, Type> UpgradeCardTypes =
             new Dictionary<Type, Type>
             {
-                [typeof(WineFoxBasicCraftInnateRune)] = typeof(BasicCraft),
-                [typeof(WineFoxIntermittentChantingRune)] = typeof(IntermittentChanting),
                 [typeof(WineFoxMechanicalSawRune)] = typeof(MechanicalSaw),
                 [typeof(WineFoxNetheriteChestplateRune)] = typeof(NetheriteChestPlate),
-                [typeof(WineFoxWirelessTerminalRune)] = typeof(WirelessTerminal),
                 [typeof(WineFoxRecyclingRune)] = typeof(Recycling),
                 [typeof(WineFoxUpgradeGearRune)] = typeof(UpgradeGear),
                 [typeof(WineFoxAlterPathRune)] = typeof(AlterPath),
@@ -37,10 +34,13 @@ namespace STS2_WineFox_Addons.Hextech
                 [typeof(WineFoxSpiritFoxFormRune)] = typeof(SpiritFoxForm),
                 [typeof(WineFoxProductionDocumentRune)] = typeof(ProductionDocument),
                 [typeof(WineFoxArmToTeethRune)] = typeof(ArmToTeeth),
-                [typeof(WineFoxChangeEquipmentRune)] = typeof(ChangeEquipment),
                 [typeof(WineFoxFoxBiteRune)] = typeof(FoxBite),
                 [typeof(WineFoxHellGiftRune)] = typeof(HellGift),
                 [typeof(WineFoxBucketRune)] = typeof(Bucket),
+                [typeof(WineFoxPaybackTimeRune)] = typeof(PaybackTime),
+                [typeof(WineFoxEquivalentExchangeRune)] = typeof(InequivalentExchange),
+                [typeof(WineFoxCrushingWheelRune)] = typeof(CrushingWheel),
+                [typeof(WineFoxPressWToThinkRune)] = typeof(PressWToThink),
             };
 
         public static bool IsUpgradeRune(Type runeType)

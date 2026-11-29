@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co0fxd2e4cafn"
-path="res://.godot/imported/hextech_quantum_computing_rune.png-6977bf8bb6120a1d208b20a5c525b7e9.ctex"
+uid="uid://d244f4r7ucmxk"
+path="res://.godot/imported/hextech_empty_hand_rune.png-2c6e4bc1dca98b245024e27fe056d96c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_WineFox_Addons/relics/hextech_quantum_computing_rune.png"
-dest_files=["res://.godot/imported/hextech_quantum_computing_rune.png-6977bf8bb6120a1d208b20a5c525b7e9.ctex"]
+source_file="res://STS2_WineFox_Addons/relics/hextech_empty_hand_rune.png"
+dest_files=["res://.godot/imported/hextech_empty_hand_rune.png-2c6e4bc1dca98b245024e27fe056d96c.ctex"]
 
 [params]
 

@@ -1,18 +1,18 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using STS2_WineFox.Cards.Common;
+using STS2_WineFox.Cards.Rare;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// 仅当拥有者持有“升级：更换装备”时，替换卡牌原本的抽牌与洗回逻辑。
+    /// 仅在持有“升级：清算时间”时，替换原始的等权材料伤害计算。
     /// </summary>
-    internal static class WineFoxChangeEquipmentRunePatch
+    internal static class WineFoxPaybackTimeRunePatch
     {
         private const string HarmonyId =
-            "Kedmue.STS2_WineFox_Addons.ChangeEquipmentRune";
+            "Kedmue.STS2_WineFox_Addons.PaybackTimeRune";
 
         private static bool _installed;
 
@@ -24,12 +24,12 @@ namespace STS2_WineFox_Addons.Hextech
             try
             {
                 var target = AccessTools.Method(
-                    typeof(ChangeEquipment),
+                    typeof(PaybackTime),
                     "OnPlay",
                     [typeof(PlayerChoiceContext), typeof(CardPlay)]);
                 if (target == null)
                 {
-                    logger.Warn("未找到 ChangeEquipment.OnPlay，跳过“升级：更换装备”补丁。");
+                    logger.Warn("未找到 PaybackTime.OnPlay，跳过“升级：清算时间”补丁。");
                     return;
                 }
 
@@ -37,31 +37,35 @@ namespace STS2_WineFox_Addons.Hextech
                 harmony.Patch(
                     target,
                     prefix: new HarmonyMethod(
-                        typeof(WineFoxChangeEquipmentRunePatch),
+                        typeof(WineFoxPaybackTimeRunePatch),
                         nameof(Prefix)));
 
                 _installed = true;
-                logger.Info("已安装“升级：更换装备”卡牌补丁。");
+                logger.Info("已安装“升级：清算时间”卡牌补丁。");
             }
             catch (Exception ex)
             {
-                logger.Warn($"安装“升级：更换装备”补丁失败，卡牌将保持原效果：{ex.Message}");
+                logger.Warn($"安装“升级：清算时间”补丁失败，卡牌将保持原效果：{ex.Message}");
             }
         }
 
         [HarmonyPriority(200)]
         public static bool Prefix(
-            ChangeEquipment __instance,
+            PaybackTime __instance,
             PlayerChoiceContext choiceContext,
+            CardPlay play,
             ref Task __result)
         {
             var rune = __instance.Owner?.Relics
-                .OfType<WineFoxChangeEquipmentRune>()
+                .OfType<WineFoxPaybackTimeRune>()
                 .FirstOrDefault();
             if (rune == null)
                 return true;
 
-            __result = rune.PlayUpgraded(choiceContext, __instance);
+            __result = rune.PlayWithWeightedMaterials(
+                choiceContext,
+                __instance,
+                play);
             return false;
         }
     }

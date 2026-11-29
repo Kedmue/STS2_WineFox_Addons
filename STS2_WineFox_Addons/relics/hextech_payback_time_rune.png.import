@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbolxkuqihgbj"
-path="res://.godot/imported/hextech_change_equipment_rune.png-a155ba6a1aa6369f14839a2c95c48f69.ctex"
+uid="uid://cyhtn8rtg0jpn"
+path="res://.godot/imported/hextech_payback_time_rune.png-54834c8350b4595616007b1ba11f326e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_WineFox_Addons/relics/hextech_change_equipment_rune.png"
-dest_files=["res://.godot/imported/hextech_change_equipment_rune.png-a155ba6a1aa6369f14839a2c95c48f69.ctex"]
+source_file="res://STS2_WineFox_Addons/relics/hextech_payback_time_rune.png"
+dest_files=["res://.godot/imported/hextech_payback_time_rune.png-54834c8350b4595616007b1ba11f326e.ctex"]
 
 [params]
 

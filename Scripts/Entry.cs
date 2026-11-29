@@ -37,7 +37,6 @@ namespace STS2_WineFox_Addons.Scripts
             // harmony.PatchAll();
             // 必须在模组类型发现最终确定存档属性名称表之前，
             // 注册卡牌持久化状态。
-            WineFoxPersistentCardState.Initialize();
 
             var assembly = Assembly.GetExecutingAssembly();
             

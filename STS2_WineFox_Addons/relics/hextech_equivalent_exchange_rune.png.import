@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt7nkkgunamog"
-path="res://.godot/imported/hextech_startup_routine_rune.png-6a959997934c52310f4f4812f7714fe7.ctex"
+uid="uid://uox2i81uq575"
+path="res://.godot/imported/hextech_equivalent_exchange_rune.png-252dacc2a9f79f5565e640238e9c451b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://STS2_WineFox_Addons/relics/hextech_startup_routine_rune.png"
-dest_files=["res://.godot/imported/hextech_startup_routine_rune.png-6a959997934c52310f4f4812f7714fe7.ctex"]
+source_file="res://STS2_WineFox_Addons/relics/hextech_equivalent_exchange_rune.png"
+dest_files=["res://.godot/imported/hextech_equivalent_exchange_rune.png-252dacc2a9f79f5565e640238e9c451b.ctex"]
 
 [params]
 
