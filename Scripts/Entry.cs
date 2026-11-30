@@ -21,12 +21,12 @@ namespace STS2_WineFox_Addons.Scripts
         // 酒狐前置的最低版本要求。
         //
         // 注意：不要在 mod_manifest.json 里给酒狐写 min_version。
-        // 酒狐使用 1.2.15.1 这种四段版本号，而游戏内置的 SemanticVersion 只认
+        // 酒狐使用四段版本号，而游戏内置的 SemanticVersion 只认
         // 主.次.修订 三段，解析失败后 Mod.version 会是 null，游戏就会报
         // DEPENDENCY_VERSION_INVALID，直接拒绝加载本扩展。
         // 因此这里改为在运行时自行解析并提示（见 WarnIfWineFoxOutdated）。
         private const string WineFoxModId = "STS2_WineFox";
-        private static readonly Version MinimumWineFoxVersion = new(1, 2, 15);
+        private static readonly Version MinimumWineFoxVersion = new(1, 3, 2);
 
         public static readonly Logger Logger = RitsuLibFramework.CreateLogger(ModId);
 
@@ -108,7 +108,7 @@ namespace STS2_WineFox_Addons.Scripts
             }
         }
 
-        // 兼容 1.2.15、1.2.15.1、v1.2.15、1.2.15-beta 等写法。
+        // 兼容三段/四段版本号、v 前缀和预发布后缀。
         private static bool TryParseVersion(string raw, out Version version)
         {
             version = new Version(0, 0);
