@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Rare;
 using STS2_WineFox.Powers;
 using STS2RitsuLib.Scaffolding.Content;
 

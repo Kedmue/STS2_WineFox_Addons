@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Rare;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace STS2_WineFox_Addons.Hextech

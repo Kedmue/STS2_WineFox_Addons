@@ -6,7 +6,10 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Saves;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Basic;
+using STS2_WineFox.Cards.Common;
+using STS2_WineFox.Cards.Rare;
+using STS2_WineFox.Cards.Uncommon;
 
 namespace STS2_WineFox_Addons.Hextech
 {

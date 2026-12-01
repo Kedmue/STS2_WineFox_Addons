@@ -1,6 +1,6 @@
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Rare;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace STS2_WineFox_Addons.Hextech

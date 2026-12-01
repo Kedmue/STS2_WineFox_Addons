@@ -12,10 +12,6 @@
         <GodotExe>E:\杀戮尖塔2\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64.exe</GodotExe>
         <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
         <RitsuLibDeployDir>$(Sts2Dir)/mods/STS2-RitsuLib/</RitsuLibDeployDir>
-        <WineFoxDllPath Condition="'$(WineFoxDllPath)' == '' and Exists('$(Sts2Dir)\mods\STS2_WineFox\STS2_WineFox.dll')">$(Sts2Dir)\mods\STS2_WineFox\STS2_WineFox.dll</WineFoxDllPath>
-        <WineFoxDllPath Condition="'$(WineFoxDllPath)' == ''">$(Sts2Dir)\..\..\workshop\content\2868840\3747599967\STS2_WineFox.dll</WineFoxDllPath>
-        <!-- 两个事件完成前保持关闭；改为 true 可恢复编译与注册。 -->
-        <AddonEventsEnabled>false</AddonEventsEnabled>
     </PropertyGroup>
 
     <ItemGroup>
@@ -30,13 +26,16 @@
         </Reference>
         
         <!-- 优先使用本地安装的酒狐；若酒狐由创意工坊加载，则从工坊目录回退查找。 -->
-        <Reference Include="STS2_WineFox">
-            <HintPath>$(WineFoxDllPath)</HintPath>
+        <Reference Include="$(Sts2Dir)\mods\STS2_WineFox\STS2_WineFox.dll"
+                   Condition="Exists('$(Sts2Dir)\mods\STS2_WineFox\STS2_WineFox.dll')">
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="$(Sts2Dir)\..\..\workshop\content\2868840\*\STS2_WineFox.dll"
+                   Condition="!Exists('$(Sts2Dir)\mods\STS2_WineFox\STS2_WineFox.dll')">
             <Private>false</Private>
         </Reference>
 
-        <!-- 以较低分支为编译基线，RitsuLib 0.6.16 会在运行时选择正式版/测试版兼容模块。 -->
-        <PackageReference Include="STS2.RitsuLib.Compat.0.113.0" Version="0.6.16" />
+        <PackageReference Include="STS2.RitsuLib.Compat.0.111.0" Version="0.6.15" />
     </ItemGroup>
 
     <ItemGroup>
@@ -48,8 +47,6 @@
         <Compile Remove="Decompiled\**\*.cs" />
         <!-- tmp 下包含独立的发布工具及其 obj 输出，不应并入 Mod 程序集。 -->
         <Compile Remove="tmp\**\*.cs" />
-        <Compile Remove="Events\MidnightDiner.cs;Events\SpireVillage.cs"
-                 Condition="'$(AddonEventsEnabled)' != 'true'" />
         <!-- 将这些文件作为 None 项包含，使其在 IDE 中可见但不构建 -->
         <None Include="Decompiled\**\*" />
     </ItemGroup>

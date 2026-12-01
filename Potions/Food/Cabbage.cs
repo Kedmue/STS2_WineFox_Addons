@@ -1,4 +1,4 @@
-using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,21 +10,21 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace STS2_WineFox_Addons.Potions.Food
 {
-	[RegisterPotion(typeof(WineFoxFoodPotionPool))]
-	public sealed class Cabbage : SellableToMerchantPotionModel
-	{
-		protected override int SellGold => 6;
-		public override PotionRarity Rarity => PotionRarity.Common;
-		public override bool CanBeGeneratedInCombat => false;
+    [RegisterPotion(typeof(WineFoxFoodPotionPool))]
+    public sealed class Cabbage : SellableToMerchantPotionModel
+    {
+        protected override int SellGold => 6;
+        public override PotionRarity Rarity => PotionRarity.Common;
+        public override bool CanBeGeneratedInCombat => false;
 
-		public override PotionAssetProfile AssetProfile => Art("res://STS2_WineFox_Addons/potions/foods/cabbage.png");
+        public override PotionAssetProfile AssetProfile => Art("res://STS2_WineFox_Addons/potions/foods/cabbage.png");
 
-		protected override async Task OnUseInCombat(PlayerChoiceContext choiceContext, Creature? target)
-		{
-			var targetCreature = GetCombatTarget(target);
-			await PowerCmd.Apply<RegenPower>(choiceContext, targetCreature, 4, Owner.Creature, cardSource: null);
-		}
-
-		protected override Task OnUseOutOfCombat(PlayerChoiceContext choiceContext) => Task.CompletedTask;
-	}
+        protected override async Task OnUseInCombat(PlayerChoiceContext choiceContext, Creature? target)
+        {
+            var targetCreature = GetCombatTarget(target);
+            await PowerCmd.Apply<RegenPower>(choiceContext, targetCreature, 4, Owner.Creature, cardSource: null);
+        }
+        
+        protected override Task OnUseOutOfCombat(PlayerChoiceContext choiceContext) => Task.CompletedTask;
+    }
 }

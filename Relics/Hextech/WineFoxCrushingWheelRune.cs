@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using STS2_WineFox.Cards;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Uncommon;
 using STS2_WineFox.Commands;
 using STS2RitsuLib.Scaffolding.Content;
 

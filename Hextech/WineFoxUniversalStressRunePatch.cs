@@ -2,7 +2,8 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
-using STS2_WineFox.Cards.WineFoxCard;
+using STS2_WineFox.Cards.Common;
+using STS2_WineFox.Cards.Uncommon;
 using STS2_WineFox.Commands;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
