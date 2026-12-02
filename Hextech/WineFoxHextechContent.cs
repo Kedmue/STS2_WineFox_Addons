@@ -100,7 +100,8 @@ namespace STS2_WineFox_Addons.Hextech
         {
             if (runeType == typeof(WineFoxMaterialRefundRune) ||
                 runeType == typeof(WineFoxRichVeinRune) ||
-                runeType == typeof(WineFoxRecyclingRune))
+                runeType == typeof(WineFoxRecyclingRune) ||
+                runeType == typeof(WineFoxEmptyHandRune))
                 return "MATERIAL";
             if (runeType == typeof(WineFoxMechanicalSawRune) ||
                 runeType == typeof(WineFoxSteamPreludeRune) ||
@@ -113,7 +114,8 @@ namespace STS2_WineFox_Addons.Hextech
                 return "RESOURCE";
             if (runeType == typeof(WineFoxNetheriteChestplateRune))
                 return "SURVIVAL";
-            if (runeType == typeof(WineFoxAssemblyLineRune))
+            if (runeType == typeof(WineFoxAssemblyLineRune) ||
+                runeType == typeof(WineFoxAlterPathRune))
                 return "DRAW";
             if (runeType == typeof(WineFoxTravelingTroveRune))
                 return "RANDOM";
@@ -124,9 +126,10 @@ namespace STS2_WineFox_Addons.Hextech
             if (runeType == typeof(WineFoxMaterialSparkRune) ||
                 runeType == typeof(WineFoxMaterialBlastRune))
                 return "OUTPUT";
-            if (runeType == typeof(WineFoxAlterPathRune) ||
-                runeType == typeof(WineFoxFeastPreparationRune) ||
-                runeType == typeof(WineFoxSpiritFoxFormRune))
+            if (runeType == typeof(WineFoxFeastPreparationRune) ||
+                runeType == typeof(WineFoxSpiritFoxFormRune) ||
+                runeType == typeof(WineFoxFoxBiteRune) ||
+                runeType == typeof(WineFoxHellGiftRune))
                 return "COMPREHENSIVE";
             if (runeType == typeof(WineFoxProductionDocumentRune))
                 return "SURVIVAL";
@@ -135,18 +138,12 @@ namespace STS2_WineFox_Addons.Hextech
             if (runeType == typeof(WineFoxMaterialCarryoverRune) ||
                 runeType == typeof(WineFoxProcessConversionRune))
                 return "MATERIAL";
-            if (runeType == typeof(WineFoxFoxBiteRune))
-                return "OUTPUT";
             if (runeType == typeof(WineFoxBucketRune))
                 return "SURVIVAL";
-            if (runeType == typeof(WineFoxHellGiftRune))
-                return "RANDOM";
             if (runeType == typeof(WineFoxBattlefieldSalvageRune))
                 return "MATERIAL";
             if (runeType == typeof(WineFoxPlatingWardRune))
                 return "SURVIVAL";
-            if (runeType == typeof(WineFoxEmptyHandRune))
-                return "CRAFT";
             if (runeType == typeof(WineFoxToolSpecialistRune))
                 return "MATERIAL";
             if (runeType == typeof(WineFoxPaybackTimeRune))
