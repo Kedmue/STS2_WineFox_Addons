@@ -143,7 +143,6 @@ namespace STS2_WineFox_Addons.Hextech
                 var hoverTipCount = relic.HoverTips.Count();
                 var poolLabelExists = LocString.Exists("relic_collection", "HEXTECH_POOL.WINE_FOX");
                 var tagLabelExists =
-                    LocString.Exists("relic_collection", "HEXTECH_TAG.CRAFT") &&
                     LocString.Exists("relic_collection", "HEXTECH_TAG.MATERIAL") &&
                     LocString.Exists("relic_collection", "HEXTECH_TAG.STRESS");
                 var sourceLabelExists = LocString.Exists("relic_collection", "WINE_FOX_ADDON_SECTION");

@@ -93,7 +93,7 @@
   "WINE_FOX_EMPTY_HAND_RUNE.description": "Whenever you play [gold]Empty Strikes[/gold] or [gold]Empty Parries[/gold], gain [blue]1[/blue] [gold]Plank[/gold] and [blue]1[/blue] [gold]Cobblestone[/gold].",
   "WINE_FOX_EMPTY_HAND_RUNE.flavor": "No tools are needed to pull materials out of a technique.",
   "WINE_FOX_TOOL_SPECIALIST_RUNE.title": "Stone Pickaxe Specialist",
-  "WINE_FOX_TOOL_SPECIALIST_RUNE.description": "At the start of combat, gain [blue]9[/blue] stacks of [gold]Tool: Stone Pickaxe[/gold]. You cannot gain [gold]Iron Ingots[/gold] or [gold]Diamonds[/gold].",
+  "WINE_FOX_TOOL_SPECIALIST_RUNE.description": "At the start of combat, gain [blue]6[/blue] stacks of [gold]Tool: Stone Pickaxe[/gold]. You cannot gain [gold]Iron Ingots[/gold] or [gold]Diamonds[/gold].",
   "WINE_FOX_TOOL_SPECIALIST_RUNE.flavor": "One stone pickaxe, all the way down. The rare ores will have to wait.",
   "WINE_FOX_PAYBACK_TIME_RUNE.title": "Upgrade: Payback Time",
   "WINE_FOX_PAYBACK_TIME_RUNE.description": "[gold]Payback Time[/gold] deals additional damage based on the Materials gained this combat: [gold]Plank[/gold]/[gold]Cobblestone[/gold]/[gold]Iron Ingot[/gold]/[gold]Diamond[/gold] grant [blue]1[/blue]/[blue]2[/blue]/[blue]5[/blue]/[blue]10[/blue] damage respectively.",

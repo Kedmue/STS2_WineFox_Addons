@@ -62,7 +62,7 @@ namespace STS2_WineFox_Addons.Hextech
                 runeType == typeof(WineFoxMaterialCarryoverRune) ||
                 runeType == typeof(WineFoxLaunchPlatformRune) ||
                 runeType == typeof(WineFoxEquivalentExchangeRune) ||
-                runeType == typeof(WineFoxPressWToThinkRune))
+                runeType == typeof(WineFoxPaybackTimeRune))
                 return "Prismatic";
             if (runeType == typeof(WineFoxMaterialBlastRune) ||
                 runeType == typeof(WineFoxNetheriteChestplateRune) ||
@@ -79,7 +79,7 @@ namespace STS2_WineFox_Addons.Hextech
                 runeType == typeof(WineFoxBattlefieldSalvageRune) ||
                 runeType == typeof(WineFoxSpiritFoxFormRune) ||
                 runeType == typeof(WineFoxToolSpecialistRune) ||
-                runeType == typeof(WineFoxPaybackTimeRune))
+                runeType == typeof(WineFoxPressWToThinkRune))
                 return "Gold";
 
             return "Silver";

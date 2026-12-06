@@ -11,11 +11,11 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// 战斗开始时获得 9 层“工具：石镐”，并阻止再获得铁锭和钻石。
+    /// 战斗开始时获得 6 层“工具：石镐”，并阻止再获得铁锭和钻石。
     /// </summary>
     public sealed class WineFoxToolSpecialistRune : ModRelicTemplate
     {
-        private const decimal StonePickaxeStacks = 9m;
+        private const decimal StonePickaxeStacks = 6m;
 
         public override RelicRarity Rarity => RelicRarity.Starter;
 
