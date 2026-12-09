@@ -1,7 +1,7 @@
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
-using STS2_WineFox.Cards.Token.Craft;
+using STS2_WineFox.Cards.WineFoxCard;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace STS2_WineFox_Addons.Hextech
@@ -20,7 +20,7 @@ namespace STS2_WineFox_Addons.Hextech
 
         protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
         [
-            HoverTipFactory.FromCard<StoneArmor>(false),
+            HoverTipFactory.FromCard<StoneBrickArmor>(false),
             HoverTipFactory.FromPower<DexterityPower>(),
         ];
     }

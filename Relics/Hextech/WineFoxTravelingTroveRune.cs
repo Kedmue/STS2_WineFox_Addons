@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Saves;
 using STS2_WineFox.Character;
-using STS2_WineFox.Cards.Token.SophisticatedBackpack;
+using STS2_WineFox.Cards.WineFoxCard;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace STS2_WineFox_Addons.Hextech

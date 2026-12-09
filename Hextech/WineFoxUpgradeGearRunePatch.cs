@@ -1,7 +1,7 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using STS2_WineFox.Cards.Common;
+using STS2_WineFox.Cards.WineFoxCard;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace STS2_WineFox_Addons.Hextech
