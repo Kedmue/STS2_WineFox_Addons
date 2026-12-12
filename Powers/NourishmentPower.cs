@@ -30,9 +30,6 @@ namespace STS2_WineFox_Addons.Powers
     [RegisterPower]
     public sealed class NourishmentPower : ModPowerTemplate
     {
-        // 记录这一次结算里本能力是否真的挡下了伤害，避免在伤害本来就是 0 的情况下白白掉层。
-        private bool _preventedDamage;
-
         public override PowerType Type => PowerType.Buff;
         public override PowerStackType StackType => PowerStackType.Counter;
 
@@ -65,22 +62,15 @@ namespace STS2_WineFox_Addons.Powers
             Creature? dealer,
             CardModel? cardSource)
         {
-            // 每次结算先复位，避免上一次的标记残留。
-            _preventedDamage = false;
-
-            if (target != Owner || amount <= 0m)
+            if (target != Owner)
                 return amount;
 
-            _preventedDamage = true;
             return 0m;
         }
 
         public override async Task AfterModifyingHpLostAfterOsty()
         {
-            if (!_preventedDamage)
-                return;
-
-            _preventedDamage = false;
+            // 与缓冲一致，游戏只在本能力实际修改伤害后调用此回调。
             Flash();
             await PowerCmd.Decrement(this);
         }
