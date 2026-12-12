@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -60,9 +61,13 @@ namespace STS2_WineFox_Addons.Powers
             decimal amount,
             ValueProp props,
             Creature? dealer,
-            CardModel? cardSource)
+            CardModel? cardSource,
+            DamagePreviewTiming timing)
         {
             if (target != Owner)
+                return amount;
+
+            if (cardSource is BrightestFlame)
                 return amount;
 
             return 0m;

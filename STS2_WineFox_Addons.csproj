@@ -5,7 +5,10 @@
         <ImplicitUsings>true</ImplicitUsings>
         <LangVersion>13.0</LangVersion>
         <Nullable>enable</Nullable>
+        <DefaultItemExcludes>$(DefaultItemExcludes);Decompiled.pre-*/**</DefaultItemExcludes>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!-- 防止参考目录中的 DLL 作为 None 候选项覆盖显式 HintPath。 -->
+        <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
 
         <!-- 改成你的杀戮尖塔2目录 -->
         <Sts2Dir>D:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2Dir>

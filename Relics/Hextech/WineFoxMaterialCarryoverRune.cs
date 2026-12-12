@@ -29,10 +29,10 @@ namespace STS2_WineFox_Addons.Hextech
 
         protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
-            new RetainedMaterialVar("Wood", rune => rune.RetainedWood),
-            new RetainedMaterialVar("Stone", rune => rune.RetainedStone),
-            new RetainedMaterialVar("Iron", rune => rune.RetainedIron),
-            new RetainedMaterialVar("Diamond", rune => rune.RetainedDiamond),
+            new DynamicVar("Wood", 0m),
+            new DynamicVar("Stone", 0m),
+            new DynamicVar("Iron", 0m),
+            new DynamicVar("Diamond", 0m),
         ];
 
         protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -48,6 +48,7 @@ namespace STS2_WineFox_Addons.Hextech
             {
                 AssertMutable();
                 _retainedWood = Math.Max(0, value);
+                DynamicVars["Wood"].BaseValue = _retainedWood;
             }
         }
 
@@ -59,6 +60,7 @@ namespace STS2_WineFox_Addons.Hextech
             {
                 AssertMutable();
                 _retainedStone = Math.Max(0, value);
+                DynamicVars["Stone"].BaseValue = _retainedStone;
             }
         }
 
@@ -70,6 +72,7 @@ namespace STS2_WineFox_Addons.Hextech
             {
                 AssertMutable();
                 _retainedIron = Math.Max(0, value);
+                DynamicVars["Iron"].BaseValue = _retainedIron;
             }
         }
 
@@ -81,6 +84,7 @@ namespace STS2_WineFox_Addons.Hextech
             {
                 AssertMutable();
                 _retainedDiamond = Math.Max(0, value);
+                DynamicVars["Diamond"].BaseValue = _retainedDiamond;
             }
         }
 
@@ -148,19 +152,6 @@ namespace STS2_WineFox_Addons.Hextech
                 .OfType<TPower>()
                 .Select(power => Math.Max(0, (int)Math.Floor((decimal)power.Amount)))
                 .FirstOrDefault();
-        }
-
-        private sealed class RetainedMaterialVar(
-            string name,
-            Func<WineFoxMaterialCarryoverRune, int> getValue)
-            : DynamicVar(name, 0m)
-        {
-            protected override decimal GetBaseValueForIConvertible()
-            {
-                return _owner is WineFoxMaterialCarryoverRune rune
-                    ? getValue(rune)
-                    : 0m;
-            }
         }
     }
 }
