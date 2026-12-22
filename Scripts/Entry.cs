@@ -26,7 +26,7 @@ namespace STS2_WineFox_Addons.Scripts
         // DEPENDENCY_VERSION_INVALID，直接拒绝加载本扩展。
         // 因此这里改为在运行时自行解析并提示（见 WarnIfWineFoxOutdated）。
         private const string WineFoxModId = "STS2_WineFox";
-        private static readonly Version MinimumWineFoxVersion = new(1, 3, 4);
+        private static readonly Version MinimumWineFoxVersion = new(1, 3, 5);
 
         public static readonly Logger Logger = RitsuLibFramework.CreateLogger(ModId);
 
