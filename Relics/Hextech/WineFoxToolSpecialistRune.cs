@@ -46,6 +46,17 @@ namespace STS2_WineFox_Addons.Hextech
                 null);
         }
 
+        // 材料流水线和直接恢复能力共用这一规则；独立的能力钩子保留为最后一道保护。
+        internal static bool RestrictsMaterials(Creature creature) =>
+            creature.Player?.Relics.OfType<WineFoxToolSpecialistRune>().Any() == true;
+
+        internal static bool AllowsMaterial(Type materialType) =>
+            !typeof(IronPower).IsAssignableFrom(materialType) &&
+            !typeof(DiamondPower).IsAssignableFrom(materialType);
+
+        internal static bool CanGainMaterial(Creature creature, Type materialType) =>
+            AllowsMaterial(materialType) || !RestrictsMaterials(creature);
+
         public override bool TryModifyPowerAmountReceived(
             PowerModel canonicalPower,
             Creature target,
@@ -56,8 +67,7 @@ namespace STS2_WineFox_Addons.Hextech
             modifiedAmount = amount;
             if (target != Owner.Creature ||
                 amount <= 0m ||
-                (canonicalPower is not IronPower &&
-                 canonicalPower is not DiamondPower))
+                AllowsMaterial(canonicalPower.GetType()))
             {
                 return false;
             }

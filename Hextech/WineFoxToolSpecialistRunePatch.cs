@@ -2,13 +2,12 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using STS2_WineFox.Commands;
-using STS2_WineFox.Powers;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// 在材料批量获取结算前移除铁锭和钻石，避免资源和统计被错误计入。
+    /// 在材料批量获取结算前移除铁锭和钻石，避免应力、材料事件和统计计入被禁止的材料。
     /// </summary>
     internal static class WineFoxToolSpecialistRunePatch
     {
@@ -24,7 +23,7 @@ namespace STS2_WineFox_Addons.Hextech
 
             try
             {
-                var target = AccessTools.Method(
+                var commitGains = AccessTools.Method(
                     typeof(MaterialCmd),
                     "CommitCardMaterialGains",
                     [
@@ -33,45 +32,83 @@ namespace STS2_WineFox_Addons.Hextech
                         typeof(IReadOnlyList<(Type Type, decimal Amount)>),
                         typeof(bool),
                     ]);
-                if (target == null)
+                if (commitGains == null)
                 {
                     logger.Warn("未找到 MaterialCmd.CommitCardMaterialGains，跳过“工具专精”补丁。");
                     return;
                 }
 
+                var gainAll = AccessTools.Method(
+                    typeof(MaterialCmd),
+                    nameof(MaterialCmd.GainAllMaterials),
+                    [typeof(Creature), typeof(decimal), typeof(bool)]);
+
                 var harmony = new Harmony(HarmonyId);
                 harmony.Patch(
-                    target,
+                    commitGains,
                     prefix: new HarmonyMethod(
                         typeof(WineFoxToolSpecialistRunePatch),
-                        nameof(Prefix)));
+                        nameof(FilterBatchPrefix)));
+
+                if (gainAll == null)
+                {
+                    logger.Warn("未找到 MaterialCmd.GainAllMaterials(Creature)，仅安装普通材料过滤。");
+                }
+                else
+                {
+                    harmony.Patch(
+                        gainAll,
+                        prefix: new HarmonyMethod(
+                            typeof(WineFoxToolSpecialistRunePatch),
+                            nameof(FilterAllPrefix)));
+                    logger.Info("已安装“工具专精”材料过滤补丁（普通批次与全材料批次）。");
+                }
 
                 _installed = true;
-                logger.Info("已安装“工具专精”材料过滤补丁。");
             }
             catch (Exception ex)
             {
-                logger.Warn($"安装“工具专精”补丁失败，铁锭和钻石将仍可获得：{ex.Message}");
+                logger.Warn($"安装“工具专精”材料批次过滤失败；能力钩子仍会阻止直接加入铁锭或钻石：{ex.Message}");
             }
         }
 
         [HarmonyPriority(200)]
-        public static void Prefix(
+        public static void FilterBatchPrefix(
             Creature creature,
             ref IReadOnlyList<(Type Type, decimal Amount)> gains)
         {
-            if (creature.Player?.Relics
-                .OfType<WineFoxToolSpecialistRune>()
-                .Any() != true)
-            {
+            if (!WineFoxToolSpecialistRune.RestrictsMaterials(creature))
                 return;
-            }
 
             gains = gains
-                .Where(gain =>
-                    gain.Type != typeof(IronPower) &&
-                    gain.Type != typeof(DiamondPower))
+                .Where(gain => WineFoxToolSpecialistRune.AllowsMaterial(gain.Type))
                 .ToList();
+        }
+
+        // Creature 版 GainAllMaterials 绕过普通 Commit；先让应力贯通等前置逻辑处理参数，
+        // 再只在具有限制时把允许的材料交给 WineFox 的同一条批量结算流水线。
+        [HarmonyPriority(Priority.Last)]
+        public static bool FilterAllPrefix(
+            Creature creature,
+            decimal amountPerType,
+            bool applyStress,
+            ref Task __result)
+        {
+            if (amountPerType <= 0m ||
+                !WineFoxToolSpecialistRune.RestrictsMaterials(creature))
+            {
+                return true;
+            }
+
+            var allowedGains = MaterialPowerRegistry.RegisteredMaterialTypes
+                .Where(WineFoxToolSpecialistRune.AllowsMaterial)
+                .Select(type => (type, amountPerType));
+            __result = MaterialCmd.GainMaterials(
+                creature,
+                allowedGains,
+                sourceCard: null,
+                applyStress: applyStress);
+            return false;
         }
     }
 }

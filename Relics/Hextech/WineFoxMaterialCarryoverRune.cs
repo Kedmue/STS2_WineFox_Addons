@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace STS2_WineFox_Addons.Hextech
 {
     /// <summary>
-    /// 战斗结束时记录四种剩余材料，并在下一场战斗开始时原样恢复。
+    /// 战斗结束时记录四种剩余材料，并在下一场战斗开始时恢复仍允许获得的材料。
     /// </summary>
     public sealed class WineFoxMaterialCarryoverRune : WineFoxMaterialRuneBase
     {
@@ -134,7 +134,9 @@ namespace STS2_WineFox_Addons.Hextech
         private async Task Restore<TPower>(int amount)
             where TPower : MaterialPower
         {
-            if (amount <= 0)
+            // 恢复仍走直接的能力路径，不触发新获得材料的应力和监听器。
+            if (amount <= 0 ||
+                !WineFoxToolSpecialistRune.CanGainMaterial(Owner.Creature, typeof(TPower)))
                 return;
 
             await PowerCmd.Apply<TPower>(
