@@ -1,5 +1,5 @@
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Entities.Cards;
+using STS2_WineFox.Powers;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using STS2_WineFox.Cards.WineFoxCard;
@@ -26,88 +26,41 @@ namespace STS2_WineFox_Addons.Hextech
 
             try
             {
-                var creaturePair = AccessTools.Method(
+                var commit = AccessTools.Method(
                     typeof(MaterialCmd),
-                    nameof(MaterialCmd.GainMaterials),
+                    "CommitCardMaterialGains",
                     [
                         typeof(Creature),
-                        typeof(decimal),
-                        typeof(decimal),
                         typeof(CardModel),
+                        typeof(IReadOnlyList<(Type Type, decimal Amount)>),
                         typeof(bool),
                     ]);
-                var creatureList = AccessTools.Method(
-                    typeof(MaterialCmd),
-                    nameof(MaterialCmd.GainMaterials),
-                    [
-                        typeof(Creature),
-                        typeof(IEnumerable<(Type Type, decimal Amount)>),
-                        typeof(CardModel),
-                        typeof(bool),
-                    ]);
-                var cardList = AccessTools.Method(
-                    typeof(MaterialCmd),
-                    nameof(MaterialCmd.GainMaterials),
-                    [
-                        typeof(CardModel),
-                        typeof(IEnumerable<(Type Type, decimal Amount)>),
-                        typeof(bool),
-                    ]);
-                var creatureAll = AccessTools.Method(
+                var gainAll = AccessTools.Method(
                     typeof(MaterialCmd),
                     nameof(MaterialCmd.GainAllMaterials),
                     [typeof(Creature), typeof(decimal), typeof(bool)]);
-                var cardAll = AccessTools.Method(
-                    typeof(MaterialCmd),
-                    nameof(MaterialCmd.GainAllMaterials),
-                    [typeof(CardModel), typeof(decimal), typeof(bool)]);
-
-                if (creaturePair == null ||
-                    creatureList == null ||
-                    cardList == null ||
-                    creatureAll == null ||
-                    cardAll == null)
+                if (commit == null || gainAll == null)
                 {
                     logger.Warn("未找到完整的 MaterialCmd 应力入口，跳过“应力贯通”补丁。");
                     return;
                 }
 
                 var harmony = new Harmony(HarmonyId);
-                harmony.Patch(
-                    creaturePair,
-                    prefix: new HarmonyMethod(
-                        typeof(WineFoxUniversalStressRunePatch),
-                        nameof(CreaturePrefix)));
-                harmony.Patch(
-                    creatureList,
-                    prefix: new HarmonyMethod(
-                        typeof(WineFoxUniversalStressRunePatch),
-                        nameof(CreaturePrefix)));
-                harmony.Patch(
-                    creatureAll,
-                    prefix: new HarmonyMethod(
-                        typeof(WineFoxUniversalStressRunePatch),
-                        nameof(CreaturePrefix)));
-                harmony.Patch(
-                    cardList,
-                    prefix: new HarmonyMethod(
-                        typeof(WineFoxUniversalStressRunePatch),
-                        nameof(CardPrefix)));
-                harmony.Patch(
-                    cardAll,
-                    prefix: new HarmonyMethod(
-                        typeof(WineFoxUniversalStressRunePatch),
-                        nameof(CardPrefix)));
+                harmony.Patch(commit, prefix: new HarmonyMethod(
+                    typeof(WineFoxUniversalStressRunePatch), nameof(BatchPrefix)));
+                harmony.Patch(gainAll, prefix: new HarmonyMethod(
+                    typeof(WineFoxUniversalStressRunePatch), nameof(CreaturePrefix)));
 
                 _installed = true;
-                logger.Info("已安装“应力贯通”材料获取补丁。");
+                logger.Info("已安装“应力贯通”材料获取补丁（普通批次与全材料批次）。");
             }
             catch (Exception ex)
             {
-                logger.Warn($"安装“应力贯通”补丁失败，材料获取将保持原行为：{ex.Message}");
+                logger.Warn($"安装“应力贯通”补丁失败：{ex}");
             }
         }
 
+        // 全材料入口绕过 Commit。工具专精若将其转发到普通批次，会同时传递此标记。
         [HarmonyPriority(200)]
         public static void CreaturePrefix(Creature creature, ref bool applyStress)
         {
@@ -115,22 +68,26 @@ namespace STS2_WineFox_Addons.Hextech
                 applyStress = true;
         }
 
-        [HarmonyPriority(200)]
-        public static void CardPrefix(CardModel card, ref bool applyStress)
+        // 单材料、双材料和列表入口最终都在这里按批次结算。只打开本体开关，由本体扣层。
+        [HarmonyPriority(Priority.First)]
+        public static void BatchPrefix(
+            Creature creature,
+            CardModel? card,
+            IReadOnlyList<(Type Type, decimal Amount)> gains,
+            ref bool applyStress)
         {
-            var owner = card.Owner;
-            if (applyStress || owner == null ||
-                !WineFoxUniversalStressRune.HasRune(owner))
+            if (applyStress || !WineFoxUniversalStressRune.HasRune(creature.Player))
                 return;
 
-            // 这两类卡牌已经自行消耗应力，避免“应力贯通”再次消耗。
-            if (card is HoardingHabit)
+            // 这些卡已在生成材料数量时结算应力，升级回收则直接生成未翻倍的材料。
+            if (card is GettingWood or HoardingHabit ||
+                (card is Recycling && !creature.Player!.Relics.OfType<WineFoxRecyclingRune>().Any()))
                 return;
-            if (card is Recycling &&
-                owner.Relics.OfType<WineFoxRecyclingRune>().FirstOrDefault() == null)
-            {
+
+            // 种树已在出牌时结算。下回合 PlantPower 无来源卡，发放等量木头后才移除。
+            if (card == null && gains.Count == 1 && gains[0].Type == typeof(WoodPower) &&
+                creature.Powers.OfType<PlantPower>().Any(plant => plant.Amount == gains[0].Amount))
                 return;
-            }
 
             applyStress = true;
         }
