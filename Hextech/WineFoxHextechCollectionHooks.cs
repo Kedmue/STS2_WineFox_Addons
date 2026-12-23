@@ -65,11 +65,23 @@ namespace STS2_WineFox_Addons.Hextech
                 var catalogType = FindHextechCatalogType()
                     ?? throw new TypeLoadException("HextechRunes.HextechCatalog not found");
 
-                _isVisibleInCollection = catalogType.GetMethod(
-                    "IsPlayerRuneTypeVisibleInCollection",
-                    BindingFlags.Public | BindingFlags.Static);
+                // 0.11.0 将百科筛选独立到 HextechCollectionVisibility，旧版仍使用 Catalog。
+                var visibilityType = catalogType.Assembly.GetType("HextechRunes.HextechCollectionVisibility");
+                var source = visibilityType ?? catalogType;
+                var visibleName = visibilityType != null
+                    ? "IsPlayerRuneVisible"
+                    : "IsPlayerRuneTypeVisibleInCollection";
+                var genericName = visibilityType != null
+                    ? "GetGenericRunes"
+                    : "GetCanonicalGenericVisibleRunes";
+                const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
+                _isVisibleInCollection = source.GetMethod(visibleName, flags, null, [typeof(Type)], null);
+                if (_isVisibleInCollection?.ReturnType != typeof(bool))
+                    throw new MissingMethodException(source.FullName, visibleName);
 
-                var harmony = new Harmony(HarmonyId);
+                var genericRunesMethod = source.GetMethod(genericName, flags, null, Type.EmptyTypes, null);
+                if (genericRunesMethod?.ReturnType != typeof(IReadOnlyList<RelicModel>))
+                    throw new MissingMethodException(source.FullName, genericName);
 
                 var poolKeyMethod = catalogType.GetMethod(
                     "GetPlayerRunePoolKey",
@@ -78,24 +90,6 @@ namespace STS2_WineFox_Addons.Hextech
                     [typeof(RelicModel)],
                     null)
                     ?? throw new MissingMethodException("HextechCatalog.GetPlayerRunePoolKey not found");
-                harmony.Patch(
-                    poolKeyMethod,
-                    postfix: new HarmonyMethod(
-                        typeof(WineFoxHextechCollectionHooks),
-                        nameof(PlayerRunePoolKeyPostfix)));
-
-                var genericRunesMethod = catalogType.GetMethod(
-                    "GetCanonicalGenericVisibleRunes",
-                    BindingFlags.Public | BindingFlags.Static,
-                    null,
-                    Type.EmptyTypes,
-                    null)
-                    ?? throw new MissingMethodException("HextechCatalog.GetCanonicalGenericVisibleRunes not found");
-                harmony.Patch(
-                    genericRunesMethod,
-                    postfix: new HarmonyMethod(
-                        typeof(WineFoxHextechCollectionHooks),
-                        nameof(GenericVisibleRunesPostfix)));
 
                 if (HeaderLabelField == null ||
                     SubCategoriesField == null ||
@@ -106,6 +100,13 @@ namespace STS2_WineFox_Addons.Hextech
                     throw new MissingMemberException(
                         "NRelicCollectionCategory members changed.");
                 }
+
+                var harmony = new Harmony(HarmonyId);
+                harmony.Patch(
+                    poolKeyMethod,
+                    postfix: new HarmonyMethod(
+                        typeof(WineFoxHextechCollectionHooks),
+                        nameof(PlayerRunePoolKeyPostfix)));
 
                 harmony.Patch(
                     LoadSubcategoryMethod,
@@ -120,6 +121,13 @@ namespace STS2_WineFox_Addons.Hextech
                     priority = 200,
                 };
                 harmony.Patch(LoadRelicsMethod, postfix: loadRelicsPostfix);
+
+                // 子分类挂钩就绪后再从通用列表移除酒狐符文。
+                harmony.Patch(
+                    genericRunesMethod,
+                    postfix: new HarmonyMethod(
+                        typeof(WineFoxHextechCollectionHooks),
+                        nameof(GenericVisibleRunesPostfix)));
 
                 _installed = true;
                 logger.Info("已安装酒狐海克斯百科分类补丁。");
