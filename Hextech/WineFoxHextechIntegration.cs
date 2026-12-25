@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib;
 using STS2_WineFox.Character;
 using STS2_WineFox_Addons.Scripts;
+using STS2_WineFox_Addons.Settings;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace STS2_WineFox_Addons.Hextech
@@ -26,6 +27,12 @@ namespace STS2_WineFox_Addons.Hextech
 
             try
             {
+                if (!AddonModSettingsStore.EnableHextechRunes)
+                {
+                    logger.Info("酒狐扩展海克斯符文注册已关闭，跳过可选符文联动。");
+                    return;
+                }
+
                 if (!IsHextechInteropAvailable())
                 {
                     logger.Info("未检测到海克斯大乱斗，跳过可选符文联动。");

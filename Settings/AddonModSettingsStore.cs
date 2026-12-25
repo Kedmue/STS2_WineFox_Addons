@@ -16,6 +16,7 @@ namespace STS2_WineFox_Addons.Settings
         private static bool _initialized;
 
         public static bool FoodForEveryone => Current.FoodForEveryone;
+        public static bool EnableHextechRunes => Current.EnableHextechRunes;
 
         public static void Initialize()
         {

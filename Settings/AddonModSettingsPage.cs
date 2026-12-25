@@ -34,6 +34,19 @@ namespace STS2_WineFox_Addons.Settings
                     AddonRuntimeSettings.PublishHostSettings("settings_changed");
                 });
 
+            var enableHextechRunesBinding = new ModSettingsValueBinding<AddonModSettings, bool>(
+                Entry.ModId,
+                AddonModSettingsStore.DataKey,
+                SaveScope.Global,
+                settings => settings.EnableHextechRunes,
+                (settings, value) =>
+                {
+                    if (!CanEditSettings())
+                        return;
+
+                    settings.EnableHextechRunes = value;
+                });
+
             RitsuLibFramework.RegisterModSettings(Entry.ModId, page => page
                 .WithTitle(ModSettingsText.Literal("酒狐扩展设置"))
                 .WithModDisplayName(ModSettingsText.Literal("酒狐扩展"))
@@ -44,7 +57,12 @@ namespace STS2_WineFox_Addons.Settings
                         "food_for_everyone",
                         ModSettingsText.Literal("启用全角色食物掉落"),
                         foodForEveryoneBinding,
-                        ModSettingsText.Literal("允许食物在队伍中没有酒狐时也能作为战斗奖励掉落。"))));
+                        ModSettingsText.Literal("允许食物在队伍中没有酒狐时也能作为战斗奖励掉落。"))
+                    .AddToggle(
+                        "enable_hextech_runes",
+                        ModSettingsText.Literal("注册酒狐海克斯符文"),
+                        enableHextechRunesBinding,
+                        ModSettingsText.Literal("开启后向海克斯大乱斗注册酒狐扩展符文。修改后需要重启游戏。"))));
 
             _registered = true;
         }
