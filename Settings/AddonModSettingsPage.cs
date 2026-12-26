@@ -62,7 +62,7 @@ namespace STS2_WineFox_Addons.Settings
                         "enable_hextech_runes",
                         ModSettingsText.Literal("注册酒狐海克斯符文"),
                         enableHextechRunesBinding,
-                        ModSettingsText.Literal("开启后向海克斯大乱斗注册酒狐扩展符文。修改后需要重启游戏。"))));
+                        ModSettingsText.Literal("开启后向海克斯大乱斗注册酒狐扩展专属符文。修改后需要重启游戏。"))));
 
             _registered = true;
         }
