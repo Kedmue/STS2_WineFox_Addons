@@ -24,5 +24,8 @@
   "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.title": "Tomato Ketchup",
   "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.description": "Gain double damage this turn.\nYou can also throw it at the [gold]Merchant[/gold] to gain [blue]12[/blue] [gold]Gold[/gold].",
   "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.title": "Rotten Tomato",
-  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.description": "Deal 5 damage to all players and enemies.\nYou can also throw it at the [gold]Merchant[/gold] to gain [blue]33[/blue] [gold]Gold[/gold]."
+  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.description": "Deal 5 damage to all players and enemies.\nYou can also throw it at the [gold]Merchant[/gold] to gain [blue]33[/blue] [gold]Gold[/gold].",
+  "STS2_WINE_FOX_ADDONS_POTION_SUSHI_PLATTER.title": "Sushi Platter",
+  "STS2_WINE_FOX_ADDONS_POTION_SUSHI_PLATTER.description": "Heal all players for 10 HP.\nYou can also throw it at the [gold]Merchant[/gold] to gain [blue]10[/blue] [gold]Gold[/gold]."
 }
+

@@ -24,5 +24,8 @@
   "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.title": "番茄酱",
   "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.description": "本回合获得双倍伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]12[/blue][gold]金币[/gold]。",
   "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.title": "烂番茄",
-  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.description": "对所有玩家和敌人造成5点伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]33[/blue][gold]金币[/gold]。"
+  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.description": "对所有玩家和敌人造成5点伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]33[/blue][gold]金币[/gold]。",
+  "STS2_WINE_FOX_ADDONS_POTION_SUSHI_PLATTER.title": "寿司拼盘",
+  "STS2_WINE_FOX_ADDONS_POTION_SUSHI_PLATTER.description": "所有玩家回复10点生命。\n也可以投掷给[gold]商人[/gold]换取[blue]10[/blue][gold]金币[/gold]。"
 }
+
