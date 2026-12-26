@@ -6,7 +6,7 @@
   "STS2_WINE_FOX_ADDONS_POTION_RICE.title": "稻米",
   "STS2_WINE_FOX_ADDONS_POTION_RICE.description": "获得2点格挡，2层覆甲。\n也可以投掷给[gold]商人[/gold]换取[blue]4[/blue][gold]金币[/gold]。\n抵达篝火时变为[gold]炒饭[gold]。",
   "STS2_WINE_FOX_ADDONS_POTION_TOMATO.title": "番茄",
-  "STS2_WINE_FOX_ADDONS_POTION_TOMATO.description": "获得4层活力。\n也可以投掷给[gold]商人[/gold]换取[blue]5[/blue][gold]金币[/gold]。",
+  "STS2_WINE_FOX_ADDONS_POTION_TOMATO.description": "获得5层活力。\n也可以投掷给[gold]商人[/gold]换取[blue]5[/blue][gold]金币[/gold]。\n抵达篝火时变为[gold]番茄酱[/gold]。",
   "STS2_WINE_FOX_ADDONS_POTION_FRIED_RICE.title": "炒饭",
   "STS2_WINE_FOX_ADDONS_POTION_FRIED_RICE.description": "获得5点格挡，4层覆甲。\n也可以投掷给[gold]商人[/gold]换取[blue]14[/blue][gold]金币[/gold]。",
   "STS2_WINE_FOX_ADDONS_POTION_STUFFED_PUMPKIN.title": "填馅南瓜",
@@ -20,5 +20,9 @@
   "STS2_WINE_FOX_ADDONS_POTION_HONEY_GLAZED_HAM.title": "蜜汁火腿",
   "STS2_WINE_FOX_ADDONS_POTION_HONEY_GLAZED_HAM.description": "回复9点生命，获得1层[gold]滋养[/gold]，本回合打出的下两张牌额外打出1次。\n也可以投掷给[gold]商人[/gold]换取[blue]45[/blue][gold]金币[/gold]。",
   "STS2_WINE_FOX_ADDONS_POTION_ROAST_CHICKEN.title": "烤鸡",
-  "STS2_WINE_FOX_ADDONS_POTION_ROAST_CHICKEN.description": "回复15点生命，获得1层[gold]滋养[/gold]和1层[gold]仪式[/gold]。\n也可以投掷给[gold]商人[/gold]换取[blue]60[/blue][gold]金币[/gold]。"
+  "STS2_WINE_FOX_ADDONS_POTION_ROAST_CHICKEN.description": "回复15点生命，获得1层[gold]滋养[/gold]和1层[gold]仪式[/gold]。\n也可以投掷给[gold]商人[/gold]换取[blue]60[/blue][gold]金币[/gold]。",
+  "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.title": "番茄酱",
+  "STS2_WINE_FOX_ADDONS_POTION_TOMATO_KETCHUP.description": "本回合获得双倍伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]12[/blue][gold]金币[/gold]。",
+  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.title": "烂番茄",
+  "STS2_WINE_FOX_ADDONS_POTION_ROTTEN_TOMATO.description": "对所有玩家和敌人造成5点伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]33[/blue][gold]金币[/gold]。"
 }
